@@ -1,0 +1,338 @@
+/* Basic responsive layout & the two sections from your screenshots */
+:root {
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .08);
+  --brand: #1a73e8;
+  --ok: #2ecc71;
+  --text: #1f2937;
+  --muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.container {
+  max-width: 980px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.site-header,
+.site-footer {
+  height: 80px;
+  background: transparent;
+}
+
+.spacer {
+  height: 24px;
+}
+
+/* Head-rounded panels */
+.panel {
+  background: var(--panel);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.head-rounded::before {
+  content: "";
+  display: block;
+  height: 64px;
+  background: linear-gradient(180deg, #d7dbe3, #c7cbd4);
+  border-bottom: 1px solid #c2c8d2;
+}
+
+/* Search box section (2nd screenshot) */
+.panel .panel-inner.search {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel .panel-inner.search h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+}
+
+.search-form input {
+  flex: 1;
+  font-size: 1rem;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+}
+
+.search-form button {
+  min-width: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Result card (1st screenshot) */
+.panel.result .panel-inner.result-inner {
+  padding: 16px 16px 8px 16px;
+  position: relative;
+}
+
+.status-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 6px solid #cfd4db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 24px;
+  top: -32px;
+  background: #f2f4f7;
+}
+
+.status-icon.ok {
+  border-color: #b8dcbf;
+}
+
+.status-icon .tick {
+  width: 28px;
+  height: 14px;
+  border-left: 6px solid var(--ok);
+  border-bottom: 6px solid var(--ok);
+  transform: rotate(-45deg);
+  position: relative;
+  top: 6px;
+}
+
+.result-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 8px 8px 12px 8px;
+}
+
+.result-grid .row {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px dotted #e5e7eb;
+  padding: 8px 2px;
+}
+
+.result-grid .row span {
+  min-width: 220px;
+  color: #111;
+  opacity: .85
+}
+
+.result-grid .row b {
+  font-weight: 700
+}
+
+.foot-note {
+  margin: 16px 4px 20px 4px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+/* Top "Authenticate your document" section */
+.qrc-app-logo-container {
+  margin-top: 28px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.qrc-app-logo img {
+  width: 64px;
+  height: 64px;
+  display: block;
+}
+
+.qrc-app-logo-text {
+  font-size: 1.4rem;
+  margin-bottom: 6px
+}
+
+.qrc-app-logo-text span {
+  opacity: .9
+}
+
+.qrc-app-logo-desc {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* Admin form */
+.container.admin h1 {
+  font-size: 1.4rem;
+  margin: 8px 0 16px
+}
+
+.admin-form .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px
+}
+
+.admin-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: .9rem;
+  gap: 6px
+}
+
+.admin-form input {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px
+}
+
+.btn {
+  display: inline-block;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 16px;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer
+}
+
+.btn.outline {
+  background: transparent;
+  color: var(--brand);
+  border: 1px solid var(--brand)
+}
+
+.success-card {
+  background: var(--panel);
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: var(--shadow)
+}
+
+.success-card .qr-wrap img {
+  max-width: 220px;
+  height: auto;
+  display: block
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px
+}
+
+/* Small screens */
+@media (max-width:600px) {
+  .result-grid .row span {
+    min-width: 150px
+  }
+
+  .site-header,
+  .site-footer {
+    height: 56px
+  }
+}
+
+/* --- admin login popup --- */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999
+}
+
+.login-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
+  width: 320px;
+  max-width: 92%
+}
+
+.login-box h2 {
+  margin: 0 0 12px
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  margin: 8px 0
+}
+
+.login-error {
+  background: #ffe0e0;
+  color: #a00;
+  border: 1px solid #f1b3b3;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 8px;
+  text-align: center
+}
+
+/* --- records table --- */
+.records-table-wrap {
+  margin-top: 14px;
+  overflow-x: auto
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .06)
+}
+
+.records-table th,
+.records-table td {
+  border: 1px solid #e5e7eb;
+  padding: 8px 10px;
+  font-size: .92rem;
+  white-space: nowrap
+}
+
+.records-table thead th {
+  background: #f3f4f6;
+  text-align: left
+}
+
+.records-table td.actions {
+  white-space: nowrap
+}
+
+.btn.small {
+  padding: 6px 10px;
+  font-size: .85rem;
+  border-radius: 8px
+}
